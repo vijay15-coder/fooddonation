@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Donation Management</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ffdd59, #ff7700, #e73c7e, #23a6d5);
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .hero-section {
+            background: linear-gradient(120deg, rgba(40, 167, 69, 0.9), rgba(33, 133, 55, 0.9)), url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+            padding: 8rem 1.5rem;
+            margin: 0px;
+            border-radius: 0 0 3rem 3rem;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-section h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-section p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 1.5rem auto;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            border: none;
+            padding: 14px 36px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(40, 167, 69, 0.6);
+            background: linear-gradient(45deg, #20c997, #28a745);
+        }
+
+        .btn-success i {
+            margin-right: 8px;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 2rem 0;
+            transition: background-color 0.3s ease;
+        }
+
+        footer:hover {
+            background-color: #1e7e34;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h2 {
+                font-size: 2.2rem;
+            }
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+            .btn-success {
+                padding: 12px 28px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-success text-white py-4">
+        <div class="container">
+            <h1 class="text-center display-5 fw-bold">
+                <i class="bi bi-basket-fill me-2"></i> Food Donation Management
+            </h1>
+        </div>
+    </header>    
+
+    <main class="hero-section text-center text-white">
+        <div class="container">
+            <h2 class="mb-4">
+                <i class="bi bi-people-fill me-3"></i> Welcome to the Food Donation Management System
+            </h2>
+            <p class="lead">
+                <i class="bi bi-hand-thumbs-up-fill me-2"></i>
+                Connecting generous donors with grateful recipients to reduce food waste and fight hunger together.
+            </p>
+            <div>
+                <a href="/login" class="btn btn-success me-3 px-5">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+                <!-- <a href="/register" class="btn btn-outline-light px-5">
+                    <i class="bi bi-person-plus-fill"></i> Register
+                </a> -->
+            </div>
+        </div>
+    </main>       
+
+    <footer class="bg-success text-white text-center">
+        <p class="mb-0">
+            <i class="bi bi-heart-fill text-danger me-1"></i>
+            &copy; 2025 Food Donation Management. All rights reserved @vijay.
+        </p>
+    </footer>
+
+    <!-- Optional: Add Bootstrap JS if needed for other components -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

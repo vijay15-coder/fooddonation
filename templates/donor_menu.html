@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/donor.css') }}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .welcome-message {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #28a745;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .donor-container {
+            max-width: 550px;
+            background: #fff;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .donor-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .menu-title {
+            font-weight: 700;
+            color: #28a745;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: #28a745;
+            border-radius: 2px;
+        }
+
+        .btn-outline-success {
+            border-width: 2px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            padding: 12px 20px;
+            border-radius: 12px;
+        }
+
+        .btn-outline-success:hover {
+            background-color: #28a745;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-danger {
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            padding: 12px 20px;
+            border-radius: 12px;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(200, 35, 51, 0.4);
+        }
+
+        .menu-icon {
+            font-size: 1.3rem;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        footer {
+            background: linear-gradient(to right, #28a745, #20c997);
+            color: white;
+            padding: 1.5rem 0;
+            margin-top: auto;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        header {
+            background: linear-gradient(to right, #28a745, #20c997);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 576px) {
+            .donor-container {
+                padding: 1.5rem;
+                margin: 0 1rem;
+            }
+            .welcome-message {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Header Section -->
+    <header class="text-white py-4 text-center">
+        <h1 class="display-5 fw-bold">🍎 Food Donation Hub</h1>
+        <p class="mb-0 opacity-90">Your generosity feeds hope</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5 flex-grow-1 d-flex align-items-center justify-content-center">
+        <div class="donor-container">
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="mb-4">
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show d-flex align-items-center" role="alert">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            <!-- Welcome Message -->
+            {% if donor_name %}
+            <p class="welcome-message">Welcome back, <span class="text-success">{{ donor_name }}</span>!</p>
+            {% else %}
+            <p class="welcome-message">Welcome, Valued Donor!</p>
+            {% endif %}
+
+            <!-- Donor Menu -->
+            <h2 class="text-center menu-title">Your Dashboard</h2>
+            <ul class="list-unstyled mt-4">
+                <li class="mb-3">
+                    <a href="/donor/add-donation" class="btn btn-outline-success w-100 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-plus-circle menu-icon"></i> Add New Donation
+                    </a>
+                </li>
+                <li class="mb-3">
+                    <a href="/donor/view-donations" class="btn btn-outline-success w-100 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-box-seam menu-icon"></i> View My Donations
+                    </a>
+                </li>
+                <li class="mb-3">
+                    <a href="/donor/view-donation-history" class="btn btn-outline-success w-100 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-clock-history menu-icon"></i> Donation History
+                    </a>
+                </li>
+                <li class="mb-3">
+                    <a href="/donor/view-notifications" class="btn btn-outline-success w-100 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-bell menu-icon"></i> Notifications
+                    </a>
+                </li>
+                <li class="mb-3">
+                    <a href="/donor/feedback" class="btn btn-outline-success w-100 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-chat-left-text menu-icon"></i> Feedback & Reviews
+                    </a>
+                </li>
+                <li>
+                    <a href="/logout" class="btn btn-danger w-100 d-flex align-items-center justify-content-center">
+                        <i class="bi bi-box-arrow-right menu-icon"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="text-center">
+        <p class="mb-0">© 2025 Food Donation Management. Together, we nourish communities ❤️</p>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
